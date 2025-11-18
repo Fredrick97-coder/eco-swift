@@ -1,5 +1,5 @@
 <template>
-  <section class="py-16 bg-gradient-to-r from-primary to-secondary dark:from-gray-800 dark:to-gray-900">
+  <section id="newsletter" class="py-16 bg-gradient-to-r from-primary to-secondary dark:from-gray-800 dark:to-gray-900">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <h2 class="text-3xl sm:text-4xl font-bold text-light dark:text-gray-100 mb-4">
         Stay Updated

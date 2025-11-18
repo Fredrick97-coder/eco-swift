@@ -94,6 +94,36 @@ const router = createRouter({
       component: VerifyOTP,
       meta: { requiresGuest: true },
     },
+    {
+      path: '/faq',
+      name: 'faq',
+      component: () => import('../views/FAQ.vue'),
+    },
+    {
+      path: '/shipping',
+      name: 'shipping',
+      component: () => import('../views/ShippingInfo.vue'),
+    },
+    {
+      path: '/returns',
+      name: 'returns',
+      component: () => import('../views/Returns.vue'),
+    },
+    {
+      path: '/contact',
+      name: 'contact',
+      component: () => import('../views/Contact.vue'),
+    },
+    {
+      path: '/privacy',
+      name: 'privacy',
+      component: () => import('../views/PrivacyPolicy.vue'),
+    },
+    {
+      path: '/terms',
+      name: 'terms',
+      component: () => import('../views/TermsOfService.vue'),
+    },
   ],
 });
 

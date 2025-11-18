@@ -54,7 +54,7 @@
           {{ product.name }}
         </h2>
         <p
-          class="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed max-w-md"
+          class="text-lg text-gray-600 dark:text-gray-400 mb-8 leading-relaxed max-w-md line-clamp-6"
         >
           {{ product.description }}
         </p>

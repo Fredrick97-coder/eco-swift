@@ -2,9 +2,7 @@
   <div class="min-h-screen bg-white dark:bg-gray-900 pt-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <!-- Loading State -->
-      <div v-if="loading" class="text-center py-12">
-        <p class="text-gray-600 dark:text-gray-400">Loading product...</p>
-      </div>
+      <ProductDetailsSkeleton v-if="loading" />
 
       <!-- Error State -->
       <div v-else-if="error" class="text-center py-12">
@@ -285,6 +283,7 @@ import ProductSizeSelector from "@/components/product/ProductSizeSelector.vue";
 import ProductColorSelector from "@/components/product/ProductColorSelector.vue";
 import ProductReviews from "@/components/product/ProductReviews.vue";
 import RelatedProducts from "@/components/product/RelatedProducts.vue";
+import ProductDetailsSkeleton from "@/components/ui/ProductDetailsSkeleton.vue";
 
 const route = useRoute();
 // Make productId reactive to route changes

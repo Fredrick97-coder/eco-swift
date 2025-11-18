@@ -7,6 +7,8 @@ import { decryptObject } from '@/utils/encryption';
 
 const httpLink = createHttpLink({
   uri: import.meta.env.VITE_GRAPHQL_URI || 'http://localhost:4000/graphql',
+  // uri:  'http://localhost:4000/graphql',
+
 });
 
 interface AuthData {

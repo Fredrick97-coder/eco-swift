@@ -57,7 +57,7 @@
           >
             {{ product.name }}
           </h3>
-          <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed">
+          <p class="text-gray-600 dark:text-gray-400 mb-6 leading-relaxed line-clamp-6 text-sm">
             {{ product.description }}
           </p>
           <div class="mb-8">

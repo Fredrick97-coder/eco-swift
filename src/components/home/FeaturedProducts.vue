@@ -1,5 +1,5 @@
 <template>
-  <section class="py-20 bg-gray-50 dark:bg-gray-800 relative overflow-hidden">
+  <section id="products" class="py-20 bg-gray-50 dark:bg-gray-800 relative overflow-hidden">
     <!-- Background decorative elements -->
     <div
       class="absolute top-0 right-0 w-96 h-96 bg-accent/5 dark:bg-accent/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"
@@ -20,9 +20,20 @@
         </p>
       </div>
 
+      <!-- Loading State -->
+      <div
+        v-if="loading"
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+      >
+        <ProductCardSkeleton variant="large" />
+        <ProductCardSkeleton variant="medium" />
+        <ProductCardSkeleton variant="medium" />
+        <ProductCardSkeleton v-for="i in 3" :key="i" variant="small" />
+      </div>
+
       <!-- Unique Asymmetric Grid Layout -->
       <div
-        v-if="products.length > 0"
+        v-else-if="products.length > 0"
         class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
       >
         <!-- Large Featured Card (First) -->
@@ -67,6 +78,7 @@
       <!-- View All Button -->
       <div class="text-center mt-16">
         <button
+          @click="handleViewAllProducts"
           class="group relative inline-flex items-center gap-2 bg-primary dark:bg-gray-800 text-light dark:text-gray-100 font-bold px-10 py-4 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105"
         >
           <span class="relative z-10">View All Products</span>
@@ -90,6 +102,7 @@ import { useCartStore } from "@/stores/cart";
 import { useModalStore } from "@/stores/modal";
 import { ArrowRightIcon } from "@heroicons/vue/24/outline";
 import ProductCard from "@/components/ui/ProductCard.vue";
+import ProductCardSkeleton from "@/components/ui/ProductCardSkeleton.vue";
 import type { Product } from "@/components/ui/ProductCard.vue";
 import { FEATURED_PRODUCTS_QUERY } from "@/graphql/operations/product.queries";
 import {
@@ -102,7 +115,7 @@ const router = useRouter();
 const cartStore = useCartStore();
 const modalStore = useModalStore();
 
-const { result: productsResult, refetch: refetchProducts } = useQuery(
+const { result: productsResult, loading, refetch: refetchProducts } = useQuery(
   FEATURED_PRODUCTS_QUERY,
   {
     limit: 12,
@@ -227,5 +240,36 @@ const handleViewDetails = (productId: string | number) => {
 const handleWishlist = (_productId: string | number) => {
   // Wishlist is handled by ProductCard component via store
   // This handler is just for the emit event
+};
+
+const scrollToSection = (sectionId: string) => {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    const headerOffset = 80; // Account for fixed header
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: "smooth",
+    });
+  }
+};
+
+const handleViewAllProducts = () => {
+  // Check if we're on the home page
+  if (router.currentRoute.value.path === "/") {
+    // Scroll to categories section so users can browse all products by category
+    setTimeout(() => {
+      scrollToSection("categories");
+    }, 100);
+  } else {
+    // Navigate to home and then scroll to categories
+    router.push("/").then(() => {
+      setTimeout(() => {
+        scrollToSection("categories");
+      }, 300);
+    });
+  }
 };
 </script>

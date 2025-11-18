@@ -44,8 +44,21 @@
         />
       </div>
 
+      <!-- Loading State -->
+      <div
+        v-if="productsLoading || categoryLoading"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 auto-rows-fr gap-6"
+      >
+        <ProductCardSkeleton
+          v-for="i in 8"
+          :key="i"
+          :variant="i === 1 ? 'large' : i <= 3 ? 'medium' : 'small'"
+        />
+      </div>
+
       <!-- Masonry/Grid Layout with Random Sizing -->
       <div
+        v-else
         class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 auto-rows-fr gap-6"
       >
         <ProductCard
@@ -107,6 +120,7 @@ import Header from "@/components/ui/Header.vue";
 import Footer from "@/components/ui/Footer.vue";
 import ProductFilters from "@/components/ui/ProductFilters.vue";
 import ProductCard from "@/components/ui/ProductCard.vue";
+import ProductCardSkeleton from "@/components/ui/ProductCardSkeleton.vue";
 import FeaturedProductCard from "@/components/ui/FeaturedProductCard.vue";
 import type { Product } from "@/components/ui/ProductCard.vue";
 
@@ -132,7 +146,7 @@ const categoryVariables = computed(() => ({
 const categoryEnabled = computed(() => !!categorySlug.value);
 
 // Fetch category data
-const { result: categoryResult } = useQuery(
+const { result: categoryResult, loading: categoryLoading } = useQuery(
   CATEGORY_BY_SLUG_QUERY,
   categoryVariables,
   {
@@ -163,7 +177,7 @@ const productsVariables = computed(() => ({
 const productsEnabled = computed(() => !!categoryId.value);
 
 // Fetch products for this category
-const { result: productsResult, refetch: refetchProducts } = useQuery(
+const { result: productsResult, loading: productsLoading, refetch: refetchProducts } = useQuery(
   PRODUCTS_QUERY,
   productsVariables,
   {

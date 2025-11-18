@@ -40,10 +40,10 @@
           </div>
 
           <!-- Loading State -->
-          <div v-if="searchLoading && searchQuery.trim().length >= 2" class="text-center py-12">
-            <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-accent"></div>
-            <p class="text-gray-600 dark:text-gray-400 mt-4">Searching...</p>
-          </div>
+          <SearchResultsSkeleton
+            v-if="searchLoading && searchQuery.trim().length >= 2"
+            :count="6"
+          />
 
           <!-- Search Results -->
           <div v-else-if="searchQuery.trim().length >= 2 && searchResults.length > 0" class="max-h-96 overflow-y-auto">
@@ -130,6 +130,7 @@ import { useQuery } from "@vue/apollo-composable";
 import { MagnifyingGlassIcon, XMarkIcon } from "@heroicons/vue/24/outline";
 import { SEARCH_PRODUCTS_QUERY } from "@/graphql/operations/search.queries";
 import { DEFAULT_RECENT_SEARCHES } from "@/constants/search";
+import SearchResultsSkeleton from "@/components/ui/SearchResultsSkeleton.vue";
 
 interface Props {
   isOpen: boolean;

@@ -47,6 +47,7 @@
           <!-- CTA Buttons -->
           <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
             <button
+              @click="handleShopNow"
               class="group relative bg-accent text-primary font-bold py-3 px-6 sm:py-3.5 sm:px-8 md:py-4 md:px-10 rounded-lg text-base sm:text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-accent/50 overflow-hidden"
             >
               <span class="relative z-10 flex items-center justify-center gap-2">
@@ -60,6 +61,7 @@
               ></span>
             </button>
             <button
+              @click="handleLearnMore"
               class="group bg-white/10 backdrop-blur-sm border-2 border-light/50 text-light font-semibold py-3 px-6 sm:py-3.5 sm:px-8 md:py-4 md:px-10 rounded-lg text-base sm:text-lg transition-all duration-300 hover:bg-white/20 hover:border-light hover:scale-105"
             >
               Learn More
@@ -173,6 +175,7 @@
 
 <script setup lang="ts">
 import { onMounted } from "vue";
+import { useRouter } from "vue-router";
 import backgroundImage from "@/assets/background.jpg";
 import {
   SparklesIcon,
@@ -183,6 +186,56 @@ import {
   ArrowPathIcon,
   GlobeAltIcon,
 } from "@heroicons/vue/24/solid";
+
+const router = useRouter();
+
+const scrollToSection = (sectionId: string) => {
+  const element = document.getElementById(sectionId);
+  if (element) {
+    const headerOffset = 80; // Account for fixed header
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: "smooth",
+    });
+  }
+};
+
+const handleShopNow = () => {
+  // Check if we're on the home page
+  if (router.currentRoute.value.path === "/") {
+    // Scroll to products section
+    setTimeout(() => {
+      scrollToSection("products");
+    }, 100);
+  } else {
+    // Navigate to home and then scroll
+    router.push("/").then(() => {
+      setTimeout(() => {
+        scrollToSection("products");
+      }, 300);
+    });
+  }
+};
+
+const handleLearnMore = () => {
+  // Check if we're on the home page
+  if (router.currentRoute.value.path === "/") {
+    // Scroll to benefits section
+    setTimeout(() => {
+      scrollToSection("benefits");
+    }, 100);
+  } else {
+    // Navigate to home and then scroll
+    router.push("/").then(() => {
+      setTimeout(() => {
+        scrollToSection("benefits");
+      }, 300);
+    });
+  }
+};
 
 onMounted(() => {
   // Add any initialization logic here
