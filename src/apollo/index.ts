@@ -69,6 +69,23 @@ const getWsClient = () => {
     connectionParams: () => ({
       authorization: token ? `Bearer ${token}` : '',
     }),
+    // Handle connection failures gracefully (e.g., on Vercel where WebSockets aren't supported)
+    on: {
+      error: (error) => {
+        console.warn('WebSocket connection error (subscriptions may not be available):', error);
+        // Don't throw - allow the app to continue without subscriptions
+      },
+      closed: () => {
+        console.warn('WebSocket connection closed (subscriptions unavailable)');
+      },
+    },
+    // Retry connection with exponential backoff, but limit retries
+    shouldRetry: () => true,
+    retryAttempts: 3,
+    retryWait: async (retries: number) => {
+      // Exponential backoff: wait 1s, 2s, 4s
+      await new Promise(resolve => setTimeout(resolve, Math.min(1000 * Math.pow(2, retries), 4000)));
+    },
   });
 };
 

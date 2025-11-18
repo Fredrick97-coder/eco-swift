@@ -1,6 +1,6 @@
 <template>
   <div
-    class="relative text-light h-[85vh] min-h-[600px] bg-cover bg-center bg-no-repeat overflow-hidden"
+    class="relative text-light h-[70vh] sm:h-[75vh] md:h-[80vh] lg:h-[85vh] min-h-[500px] sm:min-h-[550px] md:min-h-[600px] bg-cover bg-center bg-no-repeat overflow-hidden"
     :style="{ backgroundImage: `url(${backgroundImage})` }"
   >
     <!-- Gradient Overlay -->
@@ -13,21 +13,21 @@
 
     <!-- Content -->
     <div
-      class="relative z-10 max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8"
+      class="relative z-10 max-w-7xl mx-auto h-full flex items-center px-4 sm:px-6 lg:px-8 py-12 sm:py-16"
     >
       <div class="w-full lg:w-2/3">
-        <div class="space-y-6 animate-fade-in-up">
+        <div class="space-y-4 sm:space-y-5 md:space-y-6 animate-fade-in-up">
           <!-- Badge -->
           <div
-            class="inline-flex items-center gap-2 bg-accent/20 backdrop-blur-sm border border-accent/30 rounded-full px-4 py-2 text-accent text-sm font-medium"
+            class="inline-flex items-center gap-1.5 sm:gap-2 bg-accent/20 backdrop-blur-sm border border-accent/30 rounded-full px-3 py-1.5 sm:px-4 sm:py-2 text-accent text-xs sm:text-sm font-medium"
           >
-            <SparklesIcon class="w-4 h-4" />
+            <SparklesIcon class="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             <span>Sustainable Shopping</span>
           </div>
 
           <!-- Main Heading -->
           <h1
-            class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-light leading-tight"
+            class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-extrabold text-light leading-tight sm:leading-tight"
           >
             Shop
             <span class="block text-accent">Sustainably</span>
@@ -36,7 +36,7 @@
 
           <!-- Description -->
           <p
-            class="text-xl sm:text-2xl text-light/90 max-w-2xl leading-relaxed"
+            class="text-base sm:text-lg md:text-xl lg:text-2xl text-light/90 max-w-2xl leading-relaxed"
           >
             Discover eco-friendly products that make a difference.
             <span class="text-accent font-semibold">Fast delivery</span>,
@@ -45,14 +45,14 @@
           </p>
 
           <!-- CTA Buttons -->
-          <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-2 sm:pt-4">
             <button
-              class="group relative bg-accent text-primary font-bold py-4 px-10 rounded-lg text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-accent/50 overflow-hidden"
+              class="group relative bg-accent text-primary font-bold py-3 px-6 sm:py-3.5 sm:px-8 md:py-4 md:px-10 rounded-lg text-base sm:text-lg transition-all duration-300 hover:scale-105 hover:shadow-2xl hover:shadow-accent/50 overflow-hidden"
             >
-              <span class="relative z-10 flex items-center gap-2">
+              <span class="relative z-10 flex items-center justify-center gap-2">
                 Shop Now
                 <ArrowRightIcon
-                  class="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1"
+                  class="w-4 h-4 sm:w-5 sm:h-5 transition-transform duration-300 group-hover:translate-x-1"
                 />
               </span>
               <span
@@ -60,25 +60,25 @@
               ></span>
             </button>
             <button
-              class="group bg-white/10 backdrop-blur-sm border-2 border-light/50 text-light font-semibold py-4 px-10 rounded-lg text-lg transition-all duration-300 hover:bg-white/20 hover:border-light hover:scale-105"
+              class="group bg-white/10 backdrop-blur-sm border-2 border-light/50 text-light font-semibold py-3 px-6 sm:py-3.5 sm:px-8 md:py-4 md:px-10 rounded-lg text-base sm:text-lg transition-all duration-300 hover:bg-white/20 hover:border-light hover:scale-105"
             >
               Learn More
             </button>
           </div>
 
           <!-- Features -->
-          <div class="flex flex-wrap gap-6 pt-8 text-light/80">
-            <div class="flex items-center gap-2">
-              <CheckCircleIcon class="w-5 h-5 text-accent" />
-              <span class="text-sm">Free Shipping</span>
+          <div class="flex flex-wrap gap-4 sm:gap-5 md:gap-6 pt-4 sm:pt-6 md:pt-8 text-light/80">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <CheckCircleIcon class="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
+              <span class="text-xs sm:text-sm">Free Shipping</span>
             </div>
-            <div class="flex items-center gap-2">
-              <CheckCircleIcon class="w-5 h-5 text-accent" />
-              <span class="text-sm">Carbon Neutral</span>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <CheckCircleIcon class="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
+              <span class="text-xs sm:text-sm">Carbon Neutral</span>
             </div>
-            <div class="flex items-center gap-2">
-              <CheckCircleIcon class="w-5 h-5 text-accent" />
-              <span class="text-sm">Eco Certified</span>
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <CheckCircleIcon class="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
+              <span class="text-xs sm:text-sm">Eco Certified</span>
             </div>
           </div>
         </div>
