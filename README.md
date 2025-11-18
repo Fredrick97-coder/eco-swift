@@ -6,7 +6,7 @@ Vue.js + TypeScript frontend for Eco Swift e-commerce application.
 
 1. Install dependencies:
 ```bash
-npm install
+bun install
 ```
 
 2. Copy `.env.example` to `.env` and configure:
@@ -18,12 +18,12 @@ cp .env.example .env
 
 4. Run the development server:
 ```bash
-npm run dev
+bun run dev
 ```
 
 5. Generate GraphQL types:
 ```bash
-npm run codegen
+bun run codegen
 ```
 
 ## Project Structure
