@@ -1,0 +1,187 @@
+# Order Queries
+query Orders($vendorId: ID, $customerId: ID, $status: OrderStatus, $limit: Int, $offset: Int) {
+  orders(vendorId: $vendorId, customerId: $customerId, status: $status, limit: $limit, offset: $offset) {
+    id
+    orderNumber
+    customer {
+      id
+      name
+      email
+    }
+    items {
+      id
+      product {
+        id
+        name
+        price
+        images
+        colors {
+          name
+          value
+        }
+        vendor {
+          id
+          name
+        }
+      }
+      quantity
+      price
+      size
+      color
+    }
+    total
+    status
+    shippingAddress {
+      street
+      city
+      state
+      zipCode
+      country
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+query Order($id: ID!) {
+  order(id: $id) {
+    id
+    orderNumber
+    customer {
+      id
+      name
+      email
+    }
+    items {
+      id
+      product {
+        id
+        name
+        price
+        images
+        colors {
+          name
+          value
+        }
+        vendor {
+          id
+          name
+        }
+      }
+      quantity
+      price
+      size
+      color
+    }
+    total
+    status
+    shippingAddress {
+      street
+      city
+      state
+      zipCode
+      country
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+query MyOrders($status: OrderStatus, $limit: Int, $offset: Int) {
+  myOrders(status: $status, limit: $limit, offset: $offset) {
+    id
+    orderNumber
+    customer {
+      id
+      name
+      email
+    }
+    items {
+      id
+      product {
+        id
+        name
+        price
+        images
+        colors {
+          name
+          value
+        }
+        vendor {
+          id
+          name
+        }
+      }
+      quantity
+      price
+      size
+      color
+    }
+    total
+    status
+    shippingAddress {
+      street
+      city
+      state
+      zipCode
+      country
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+# Order Mutations
+mutation CreateOrder($input: CreateOrderInput!) {
+  createOrder(input: $input) {
+    id
+    orderNumber
+    customer {
+      id
+      name
+      email
+    }
+    items {
+      id
+      product {
+        id
+        name
+        price
+        images
+        colors {
+          name
+          value
+        }
+        vendor {
+          id
+          name
+        }
+      }
+      quantity
+      price
+      size
+      color
+    }
+    total
+    status
+    shippingAddress {
+      street
+      city
+      state
+      zipCode
+      country
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+mutation UpdateOrderStatus($id: ID!, $status: OrderStatus!) {
+  updateOrderStatus(id: $id, status: $status) {
+    id
+    orderNumber
+    status
+    updatedAt
+  }
+}
+

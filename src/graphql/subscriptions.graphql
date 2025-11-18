@@ -1,0 +1,143 @@
+# Subscriptions
+
+subscription OrderCreated {
+  orderCreated {
+    id
+    orderNumber
+    customer {
+      id
+      name
+      email
+    }
+    items {
+      id
+      product {
+        id
+        name
+        price
+      }
+      quantity
+      price
+    }
+    total
+    status
+    createdAt
+  }
+}
+
+subscription OrderUpdated($orderId: ID) {
+  orderUpdated(orderId: $orderId) {
+    id
+    orderNumber
+    customer {
+      id
+      name
+      email
+    }
+    items {
+      id
+      product {
+        id
+        name
+        price
+      }
+      quantity
+      price
+    }
+    total
+    status
+    updatedAt
+  }
+}
+
+subscription OrderStatusChanged($vendorId: ID) {
+  orderStatusChanged(vendorId: $vendorId) {
+    orderId
+    orderNumber
+    oldStatus
+    newStatus
+    updatedAt
+  }
+}
+
+subscription ProductCreated($vendorId: ID) {
+  productCreated(vendorId: $vendorId) {
+    id
+    name
+    description
+    price
+    originalPrice
+    images
+    stock
+    sku
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    features
+    isFeatured
+    category {
+      id
+      name
+    }
+    vendor {
+      id
+      name
+    }
+    createdAt
+  }
+}
+
+subscription ProductUpdated($vendorId: ID) {
+  productUpdated(vendorId: $vendorId) {
+    id
+    name
+    description
+    price
+    originalPrice
+    images
+    stock
+    sku
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    features
+    isFeatured
+    category {
+      id
+      name
+    }
+    vendor {
+      id
+      name
+    }
+    updatedAt
+  }
+}
+
+subscription ProductDeleted($vendorId: ID) {
+  productDeleted(vendorId: $vendorId) {
+    id
+    name
+    deletedAt
+  }
+}
+
+subscription NotificationAdded($userId: ID!) {
+  notificationAdded(userId: $userId) {
+    id
+    userId
+    type
+    title
+    message
+    read
+    link
+    createdAt
+  }
+}
+

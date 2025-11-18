@@ -1,0 +1,84 @@
+# Review Queries
+query Reviews($productId: ID, $userId: ID, $limit: Int, $offset: Int) {
+  reviews(productId: $productId, userId: $userId, limit: $limit, offset: $offset) {
+    id
+    product {
+      id
+      name
+    }
+    user {
+      id
+      name
+      email
+    }
+    order {
+      id
+      orderNumber
+    }
+    rating
+    comment
+    createdAt
+    updatedAt
+  }
+}
+
+query Review($id: ID!) {
+  review(id: $id) {
+    id
+    product {
+      id
+      name
+    }
+    user {
+      id
+      name
+      email
+    }
+    order {
+      id
+      orderNumber
+    }
+    rating
+    comment
+    createdAt
+    updatedAt
+  }
+}
+
+# Review Mutations
+mutation CreateReview($input: CreateReviewInput!) {
+  createReview(input: $input) {
+    id
+    product {
+      id
+      name
+      rating
+      reviewCount
+    }
+    user {
+      id
+      name
+    }
+    order {
+      id
+      orderNumber
+    }
+    rating
+    comment
+    createdAt
+  }
+}
+
+mutation UpdateReview($id: ID!, $rating: Int, $comment: String) {
+  updateReview(id: $id, rating: $rating, comment: $comment) {
+    id
+    rating
+    comment
+    updatedAt
+  }
+}
+
+mutation DeleteReview($id: ID!) {
+  deleteReview(id: $id)
+}
+

@@ -1,0 +1,149 @@
+# Vendor Queries
+query VendorProducts($limit: Int, $offset: Int, $vendorId: ID) {
+  products(limit: $limit, offset: $offset, vendorId: $vendorId) {
+    id
+    name
+    description
+    price
+    originalPrice
+    currency
+    images
+    stock
+    sku
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    rating
+    reviewCount
+    features
+    isFeatured
+    category {
+      id
+      name
+      slug
+    }
+    vendor {
+      id
+      name
+      email
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+query VendorProduct($id: ID!) {
+  product(id: $id) {
+    id
+    name
+    description
+    price
+    originalPrice
+    currency
+    images
+    stock
+    sku
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    rating
+    reviewCount
+    features
+    isFeatured
+    category {
+      id
+      name
+      slug
+    }
+    vendor {
+      id
+      name
+      email
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+query Categories {
+  categories {
+    id
+    name
+    slug
+    description
+  }
+}
+
+# Vendor Mutations
+mutation CreateProduct($input: ProductInput!) {
+  createProduct(input: $input) {
+    id
+    name
+    description
+    price
+    originalPrice
+    images
+    stock
+    sku
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    features
+    isFeatured
+    category {
+      id
+      name
+    }
+    vendor {
+      id
+      name
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+mutation UpdateProduct($id: ID!, $input: ProductUpdateInput!) {
+  updateProduct(id: $id, input: $input) {
+    id
+    name
+    description
+    price
+    originalPrice
+    images
+    stock
+    sku
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    features
+    isFeatured
+    category {
+      id
+      name
+    }
+    vendor {
+      id
+      name
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+mutation DeleteProduct($id: ID!) {
+  deleteProduct(id: $id)
+}
+

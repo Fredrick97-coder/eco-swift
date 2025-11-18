@@ -1,0 +1,62 @@
+# Category Queries
+query Categories {
+  categories {
+    id
+    name
+    slug
+    description
+    products {
+      id
+    }
+  }
+}
+
+query Category($id: ID!) {
+  category(id: $id) {
+    id
+    name
+    slug
+    description
+    products {
+      id
+      name
+    }
+  }
+}
+
+query CategoryBySlug($slug: String!) {
+  categoryBySlug(slug: $slug) {
+    id
+    name
+    slug
+    description
+    products {
+      id
+      name
+    }
+  }
+}
+
+# Category Mutations (Admin Only)
+mutation CreateCategory($input: CategoryInput!) {
+  createCategory(input: $input) {
+    id
+    name
+    slug
+    description
+  }
+}
+
+mutation UpdateCategory($id: ID!, $input: CategoryUpdateInput!) {
+  updateCategory(id: $id, input: $input) {
+    id
+    name
+    slug
+    description
+  }
+}
+
+mutation DeleteCategory($id: ID!) {
+  deleteCategory(id: $id)
+}
+

@@ -1,0 +1,100 @@
+# Product Queries for Buyers
+query Products($limit: Int, $offset: Int, $categoryId: ID, $featured: Boolean, $search: String) {
+  products(limit: $limit, offset: $offset, categoryId: $categoryId, featured: $featured, search: $search) {
+    id
+    name
+    description
+    price
+    originalPrice
+    currency
+    images
+    stock
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    rating
+    reviewCount
+    isFeatured
+    category {
+      id
+      name
+      slug
+    }
+    vendor {
+      id
+      name
+    }
+    createdAt
+  }
+}
+
+query Product($id: ID!) {
+  product(id: $id) {
+    id
+    name
+    description
+    price
+    originalPrice
+    currency
+    images
+    stock
+    sku
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    rating
+    reviewCount
+    features
+    isFeatured
+    category {
+      id
+      name
+      slug
+    }
+    vendor {
+      id
+      name
+      email
+    }
+    createdAt
+    updatedAt
+  }
+}
+
+query FeaturedProducts($limit: Int) {
+  products(limit: $limit, featured: true) {
+    id
+    name
+    description
+    price
+    originalPrice
+    currency
+    images
+    stock
+    sizes
+    colors {
+      name
+      value
+    }
+    badge
+    rating
+    reviewCount
+    isFeatured
+    category {
+      id
+      name
+      slug
+    }
+    vendor {
+      id
+      name
+    }
+  }
+}
+
